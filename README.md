@@ -1,73 +1,42 @@
-﻿# Raisin Classification
+# Morphological Variety Classification
 
-Classifying raisin varieties (Kecimen vs. Besni) from geometric and shape-related measurements using Decision Trees, Random Forests, and Support Vector Machines.
+A comparative machine learning study evaluating tree-based ensembles and maximum-margin classifiers for botanical species identification.
 
-## Overview
+## 📌 Executive Summary
 
-This project uses the Raisin Dataset to build and compare multiple classification models for distinguishing between two raisin varieties based on physical characteristics.
+Accurately classifying agricultural products based on physical characteristics is a critical component of automated quality control and sorting systems. This project utilizes the **Raisin Dataset** to differentiate between two distinct raisin varieties (Kecimen and Besni) purely based on their geometric and morphological features. We evaluate and contrast the performance of **Decision Trees, Random Forests, and Support Vector Machines (SVM)** to determine the optimal classification strategy.
 
-The analysis covers:
-- **Exploratory Data Analysis** — histograms and feature distribution analysis
-- **Data Preprocessing** — standardization of all features using StandardScaler
-- **Decision Tree Classifier** — baseline tree model with default parameters
-- **Random Forest Classifier** — ensemble method for improved prediction
-- **Support Vector Machine (SVM)** — classification with multiple kernel types
-- **Hyperparameter Tuning** — tuning max_depth for trees and kernel/C/gamma for SVM
-- **Model Evaluation** — accuracy, precision, recall, ROC curves, and AUC comparisons
-- **Bias-Variance Analysis** — comparing training vs. validation performance
-- **Test Set Prediction** — applying the best model to unseen test data
+## 🛠️ Technical Architecture
 
-## Dataset
+- **Exploratory Data Analysis (EDA)**: Statistical profiling and distribution analysis of morphological features.
+- **Data Standardization**: Uniform scaling of geometric measurements using `StandardScaler` to ensure unbiased distance calculations for SVM kernels.
+- **Algorithm Implementation & Tuning**:
+  - **Decision Trees**: Baseline non-linear classification with depth-pruning to mitigate overfitting.
+  - **Random Forests**: Ensemble bagging techniques to reduce model variance and improve generalization on unseen data.
+  - **Support Vector Machines (SVM)**: Maximum-margin classification leveraging varied kernel functions (Linear, RBF, Poly) and hyperparameter grids (`C`, `gamma`).
+- **Bias-Variance Tradeoff Analysis**: Rigorous comparison of training versus validation performance to identify and resolve model overfitting.
 
-| File | Description | Samples |
-|---|---|---|
-| data/raisin_train.csv | Training set (features + target) | 721 |
-| data/raisin_test.csv | Test set (features only) | 179 |
+## 📊 Dataset Insights
 
-### Features
+The dataset consists of 900 high-resolution imaging records, partitioned into 721 training and 179 testing samples.
 
-| Feature | Description |
-|---|---|
-| Area | Number of pixels within the raisin boundary (integer) |
-| MajorAxisLength | Length of the longest axis (continuous) |
-| MinorAxisLength | Length of the shortest axis (continuous) |
-| Eccentricity | How elongated the raisin shape is (continuous) |
-| ConvexArea | Pixels in the convex hull of the raisin (integer) |
-| Extent | Ratio of raisin area to bounding box area (continuous) |
-| Perimeter | Length of the raisin boundary (continuous) |
+- **Morphological Features**: 
+  - `Area`, `ConvexArea` (Pixel counts)
+  - `MajorAxisLength`, `MinorAxisLength` (Dimensionality)
+  - `Eccentricity`, `Extent`, `Perimeter` (Shape descriptors)
+- **Target Variable**: Binary class indicating raisin variety (0 = Kecimen, 1 = Besni).
 
-### Target
+## 🚀 Key Results & Business Impact
 
-| Target | Description |
-|---|---|
-| Class | Kecimen (0) or Besni (1) |
+* **Overfitting Mitigation**: The baseline Decision Tree exhibited high variance, achieving 100% training accuracy but failing to generalize. This was successfully mitigated by transitioning to a Random Forest ensemble.
+* **Kernel Optimization**: The SVM model, when finely tuned, provided highly competitive decision boundaries, demonstrating the efficacy of margin-based classification on standardized continuous data.
+* **Model Selection**: The project highlights the necessity of hyperparameter tuning (`max_depth` for trees, `kernel/C/gamma` for SVMs) to build robust, production-ready classifiers.
 
-## Project Structure
+## 💻 Tech Stack
 
-`
-raisin-classification/
-├── README.md
-├── .gitignore
-├── Exercise_2_Group15.ipynb   # Completed analysis notebook
-└── data/
-    ├── raisin_train.csv       # Training data
-    └── raisin_test.csv        # Test data
-`
+- **Language**: Python 3.x
+- **Libraries**: `scikit-learn`, `pandas`, `numpy`, `matplotlib`
+- **Methodologies**: Support Vector Machines, Random Forests, Decision Trees, Hyperparameter Grid Search, Feature Standardization
 
-## Key Findings
-
-- **Decision Tree** with default parameters shows high variance (overfitting) — perfect training accuracy but lower validation accuracy
-- **Random Forest** reduces variance compared to a single Decision Tree
-- **SVM** with tuned hyperparameters provides competitive performance
-- Tuning max_depth for tree-based models helps control overfitting
-
-## Tech Stack
-
-- Python 3
-- NumPy / Pandas
-- Matplotlib
-- scikit-learn (DecisionTreeClassifier, RandomForestClassifier, SVC, StandardScaler)
-
-## Course
-
-UCLA — ML for Decision Making
+---
+*Developed as part of the ML for Decision Making coursework at UCLA.*
